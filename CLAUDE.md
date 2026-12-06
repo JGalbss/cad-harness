@@ -27,8 +27,15 @@ Parts are Python code. build123d builds them on the Open CASCADE kernel. Units a
 
 `.mcp.json` starts build123d-mcp in this project's environment. Use it to try geometry, render previews, and measure. When the geometry works, move it into `parts/` and add a test.
 
+## Skills
+
+`.claude/skills/` holds skills for modelling (`b123d-modeling`, `b123d-edit`, `b123d-repair`) and engineering (`quick-fea`, `thermal-fluids-calc`, `machine-element-sizing`). Run the FEA and thermal scripts with `uv run --group analysis python <script>`.
+
 ## API notes
 
 Add one line here each time a build123d call surprises you: a wrong name, a wrong argument order, or an odd result.
 
 - `Shape.is_valid` is a property in 0.13, not a method.
+- `Compound.split(plane)` returns a list. Wrap it in `Compound(...)` before projecting.
+- `project_to_viewport` can segfault on an exact top view of a lofted solid. Tilt the viewpoint slightly.
+- A smooth `loft` through a few uneven sections can bulge between them. Loft through dense, evenly spaced sections from a smooth fit (for example PCHIP).

@@ -11,6 +11,8 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest>=9"]
 mcp = ["build123d-mcp==0.3.91"]
+# Used by the quick-fea and thermal-fluids-calc skills in .claude/skills.
+analysis = ["gmsh==4.15.2", "scikit-fem==12.0.2", "matplotlib==3.11.2", "CoolProp==8.1.0"]
 
 [tool.uv]
 package = false
